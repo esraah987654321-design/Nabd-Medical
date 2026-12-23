@@ -1,0 +1,152 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>مركز نبض الطبي | Nabd Medical Center</title>
+<meta name="claude:search" content="Website for Nabd Medical Center, a sample clinic in Egypt, in Arabic and English. Visitors browse specialties and doctors and try a booking form. It has an animated heartbeat line and works on phones and computers.">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f8f8;--card:#fff;--ink:#0d2f3f;--mute:#53707b;--teal:#087f83;--deep:#0b3a4a;--coral:#e8505b;--line:#d5e6e7;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#081b23;--card:#0f2a35;--ink:#e6f3f3;--mute:#9bb8bf;--teal:#3cc4c1;--line:#1d414d;color-scheme:dark}}
+:root[data-theme=dark]{--bg:#081b23;--card:#0f2a35;--ink:#e6f3f3;--mute:#9bb8bf;--teal:#3cc4c1;--line:#1d414d;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:calc(80px + env(safe-area-inset-top,0px))}
+body{background:var(--bg);color:var(--ink);font-family:Alexandria,Tahoma,sans-serif;line-height:1.8}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:10}
+a{color:inherit;text-decoration:none}
+.w{width:min(1080px,92%);margin:auto}
+header{position:sticky;top:env(safe-area-inset-top,0px);background:var(--card);border-bottom:1px solid var(--line);z-index:9}
+header .w{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.logo{display:flex;align-items:center;gap:8px;font-weight:800}
+nav{display:flex;gap:24px}nav a:hover{color:var(--teal)}
+button,.btn{font:inherit;font-weight:600;border:0;border-radius:40px;padding:9px 22px;background:var(--coral);color:#fff;cursor:pointer;display:inline-block;transition:transform .2s}
+button:hover,.btn:hover{transform:translateY(-3px)}
+#lang{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.hero{background:var(--deep);color:#fff;padding:72px 0 0;overflow:hidden}
+h1{font-size:clamp(2rem,6vw,3.8rem);line-height:1.4;max-width:15em;animation:in .9s both}
+.hero p{max-width:34em;margin:14px 0 26px;color:#c4e3e4;animation:in .9s .2s both}
+.hero .btn{animation:in .9s .4s both}
+.ecg{display:block;width:100%;height:150px;direction:ltr}
+.ecg path{fill:none;stroke:var(--coral);stroke-width:3;stroke-dasharray:1000;animation:beat 3.5s linear infinite}
+@keyframes beat{from{stroke-dashoffset:1000}to{stroke-dashoffset:-1000}}
+@keyframes in{from{opacity:0;transform:translateY(25px)}}
+section{padding:64px 0}h2{font-size:1.8rem;margin-bottom:24px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;transition:.25s}
+.card:hover{transform:translateY(-6px);border-color:var(--teal)}
+.card i{font-style:normal;font-size:2rem}.card p{color:var(--mute);font-size:.92rem}
+.av{width:64px;height:64px;border-radius:50%;background:var(--teal);color:var(--card);display:grid;place-items:center;font-size:1.6rem;font-weight:800;margin-bottom:10px}
+.stats{background:var(--teal);color:var(--bg);padding:32px 0;text-align:center}
+.stats b{display:block;font-size:2.3rem}
+form{display:grid;gap:12px;max-width:520px}
+input,select{font:inherit;width:100%;padding:11px 14px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:var(--ink)}
+#ok{color:var(--teal);font-weight:600}
+footer{background:var(--deep);color:#c4e3e4;padding:36px 0}
+.js .r{opacity:0;transform:translateY(30px);transition:.7s}.js .r.on{opacity:1;transform:none}
+@media(max-width:700px){nav{display:none}.logo{font-size:.9rem}header button,header .btn{padding:6px 14px;font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+h2{font-weight:800;line-height:1.5}
+.top{background:var(--deep);color:#c4e3e4;font-size:.8rem;text-align:center;padding:6px}
+.hero{background:radial-gradient(circle at 15% 20%,#11636d,transparent 55%),#0b3a4a}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(2rem,4.5vw,3.2rem)}
+.panel{background:#ffffff14;border:1px solid #ffffff30;border-radius:24px;padding:24px;backdrop-filter:blur(8px);animation:in 1s .3s both}
+.panel div{display:flex;justify-content:space-between;gap:10px;padding:12px 0;border-top:1px solid #ffffff25;font-size:.9rem}
+.ghost{background:transparent;border:1px solid #fff8;margin-inline-start:8px}
+.card a{color:var(--teal);font-weight:600;font-size:.9rem}
+.steps{counter-reset:s}.steps .card::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:42px;height:42px;border-radius:50%;background:var(--teal);color:var(--card);font-weight:800;margin-bottom:10px}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:600}details p{color:var(--mute);animation:in .4s}
+#menu{display:none;background:transparent;color:var(--ink);border:1px solid var(--line)}
+.call{position:fixed;bottom:0;inset-inline-end:16px;margin-bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:8;box-shadow:0 8px 24px #0004}
+footer{padding-bottom:90px}
+@media(max-width:700px){.cols{grid-template-columns:1fr}#menu{display:inline-block}nav.open{display:flex;flex-direction:column;position:absolute;top:100%;inset-inline:0;background:var(--card);padding:16px 4%;border-bottom:1px solid var(--line)}header .logo span{display:none}}
+</style>
+</head>
+<body>
+<div class="top" data-en="Saturday to Thursday, 9 AM to 10 PM">من السبت إلى الخميس، ٩ صباحًا حتى ١٠ مساءً</div>
+<header><div class="w">
+<a class="logo" href="#home"><svg width="40" height="40" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="12" fill="#087f83"/><path d="M5 21h8l4-11 6 20 4-9h8" fill="none" stroke="#fff" stroke-width="3" stroke-linejoin="round"/></svg><span data-en="Nabd Medical">مركز نبض</span></a>
+<nav><a href="#services" data-en="Specialties">التخصصات</a><a href="#doctors" data-en="Doctors">الأطباء</a><a href="#faq" data-en="FAQ">الأسئلة الشائعة</a><a href="#contact" data-en="Contact">تواصل معنا</a></nav>
+<div><button id="menu" aria-label="Menu" aria-expanded="false">☰</button> <button id="lang">English</button> <a class="btn" href="#book" data-en="Book">احجز</a></div>
+</div></header>
+
+<div class="hero" id="home">
+<div class="w cols"><div><h1 data-en="Your health is looked after with every heartbeat">صحتك في أمان مع كل نبضة</h1><p data-en="Specialist clinics, lab and radiology in one place, caring for your whole family.">عيادات متخصصة ومعمل تحاليل وأشعة في مكان واحد، لرعاية كل أفراد أسرتك.</p><a class="btn" href="#book" data-en="Book your appointment">احجز موعدك الآن</a><a class="btn ghost" href="#services" data-en="Our specialties">تخصصاتنا</a></div><div class="panel"><h3 data-en="Clinic hours">مواعيد العيادات</h3><div><span data-en="Cardiology">القلب</span><span data-en="10 AM - 2 PM">١٠ ص - ٢ م</span></div><div><span data-en="Pediatrics">الأطفال</span><span data-en="12 - 6 PM">١٢ - ٦ م</span></div><div><span data-en="Dentistry">الأسنان</span><span data-en="2 - 10 PM">٢ - ١٠ م</span></div><div><span data-en="Orthopedics">العظام</span><span data-en="5 - 9 PM">٥ - ٩ م</span></div></div></div>
+<svg class="ecg" viewBox="0 0 1000 150" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1000" d="M0 90H260l20-20 20 20h40l20-70 30 120 25-50h120l25-25 25 25h120l20-70 30 120 25-50H1000"/></svg>
+</div>
+
+<section id="services"><div class="w"><h2 data-en="Our specialties">تخصصاتنا</h2><div class="grid">
+<div class="card r"><i>❤️</i><h3 data-en="Cardiology">القلب</h3><p data-en="ECG, echo and blood pressure follow-up.">رسم قلب وإيكو ومتابعة ضغط الدم.</p><a href="#book" data-pick="Cardiology" data-en="Book this clinic">احجز في العيادة</a></div>
+<div class="card r"><i>👶</i><h3 data-en="Pediatrics">الأطفال</h3><p data-en="Growth follow-up and vaccination advice.">متابعة النمو واستشارات التطعيمات.</p><a href="#book" data-pick="Pediatrics" data-en="Book this clinic">احجز في العيادة</a></div>
+<div class="card r"><i>🦷</i><h3 data-en="Dentistry">الأسنان</h3><p data-en="Fillings, cleaning and orthodontics.">حشو وتنظيف وتقويم.</p><a href="#book" data-pick="Dentistry" data-en="Book this clinic">احجز في العيادة</a></div>
+<div class="card r"><i>🦴</i><h3 data-en="Orthopedics">العظام</h3><p data-en="Joints, fractures and back pain.">المفاصل والكسور وآلام الظهر.</p><a href="#book" data-pick="Orthopedics" data-en="Book this clinic">احجز في العيادة</a></div>
+<div class="card r"><i>🧪</i><h3 data-en="Laboratory">معمل التحاليل</h3><p data-en="Routine and specialized tests.">تحاليل دورية ومتخصصة.</p></div>
+<div class="card r"><i>🩻</i><h3 data-en="Radiology">الأشعة</h3><p data-en="X-ray and ultrasound.">أشعة عادية وسونار.</p></div>
+</div></div></section>
+
+<section><div class="w"><h2 data-en="Your visit, step by step">رحلتك معنا</h2><div class="grid steps"><div class="card r"><h3 data-en="Book">احجز</h3><p data-en="Choose a specialty and date.">اختر التخصص والتاريخ المناسب.</p></div><div class="card r"><h3 data-en="Confirm">أكد الموعد</h3><p data-en="Reception calls you to set the time.">يتواصل معك الاستقبال لتحديد الساعة.</p></div><div class="card r"><h3 data-en="Visit">زيارة الطبيب</h3><p data-en="Arrive ten minutes early with past reports.">احضر قبل موعدك بعشر دقائق مع تقاريرك السابقة.</p></div><div class="card r"><h3 data-en="Follow up">المتابعة</h3><p data-en="Get your plan and follow-up date.">استلم خطة العلاج وموعد الاستشارة.</p></div></div></div></section>
+<div class="stats"><div class="w grid">
+<div><b data-n="15">15</b><span data-en="Years of experience">سنة خبرة</span></div>
+<div><b data-n="30">30</b><span data-en="Doctors">طبيب</span></div>
+<div><b data-n="20000">20000</b><span data-en="Patients served">مريض خدمناه</span></div>
+</div></div>
+
+<section id="doctors"><div class="w"><h2 data-en="Our doctors">أطباؤنا</h2><div class="grid">
+<div class="card r"><div class="av" data-en="A">أ</div><h3 data-en="Dr. Ahmed Mansour">د. أحمد منصور</h3><p data-en="Cardiology consultant">استشاري القلب</p></div>
+<div class="card r"><div class="av" data-en="S">س</div><h3 data-en="Dr. Sara El-Sherif">د. سارة الشريف</h3><p data-en="Pediatrics specialist">أخصائية الأطفال</p></div>
+<div class="card r"><div class="av" data-en="M">م</div><h3 data-en="Dr. Mohamed Adel">د. محمد عادل</h3><p data-en="Orthopedics consultant">استشاري العظام</p></div>
+</div></div></section>
+
+<section id="book"><div class="w"><h2 data-en="Book an appointment">احجز موعدك</h2>
+<form id="f">
+<label><span data-en="Name">الاسم</span><input required></label>
+<label><span data-en="Mobile number">رقم الموبايل</span><input type="tel" required pattern="01[0125][0-9]{8}" placeholder="01xxxxxxxxx" dir="ltr"></label>
+<label><span data-en="Specialty">التخصص</span><select><option data-en="Cardiology">القلب</option><option data-en="Pediatrics">الأطفال</option><option data-en="Dentistry">الأسنان</option><option data-en="Orthopedics">العظام</option></select></label>
+<label><span data-en="Date">التاريخ</span><input type="date" required></label>
+<button data-en="Send request">إرسال الطلب</button>
+<p id="ok" role="status" hidden data-en="This is a demo form: nothing was sent. Connect it to receive bookings.">هذا نموذج تجريبي ولم يتم إرسال أي بيانات. يلزم ربطه لاستقبال الحجوزات.</p>
+</form></div></section>
+
+<section id="faq"><div class="w"><h2 data-en="Common questions">الأسئلة الشائعة</h2><details><summary data-en="Do I need to book ahead?">هل يلزم الحجز مسبقًا؟</summary><p data-en="Booking is recommended to cut waiting time.">يفضل الحجز لتقليل وقت الانتظار.</p></details><details><summary data-en="What should I bring?">ماذا أحضر معي؟</summary><p data-en="Your ID, past tests and scans, and a list of your medicines.">بطاقة الهوية والتحاليل والأشعة السابقة وقائمة أدويتك.</p></details><details><summary data-en="What about emergencies?">ماذا أفعل في الطوارئ؟</summary><p data-en="Call an ambulance on 123. Do not wait for a clinic appointment.">اتصل بالإسعاف على ١٢٣ ولا تنتظر موعد العيادة.</p></details></div></section>
+<footer id="contact"><div class="w">
+<h2 data-en="Contact us">تواصل معنا</h2>
+<p data-en="Address: 10 Example Street, Cairo, Egypt">العنوان: ١٠ شارع المثال، القاهرة، مصر</p>
+<p><span data-en="Phone:">الهاتف:</span> <bdi dir="ltr">010 0000 0000</bdi></p>
+<p data-en="Saturday to Thursday, 9 AM to 10 PM">من السبت إلى الخميس، ٩ صباحًا حتى ١٠ مساءً</p>
+</div></footer>
+
+<a class="btn call" href="tel:01000000000" data-en="📞 Call us">📞 اتصل بنا</a>
+<script>
+const R=document.documentElement,els=[...document.querySelectorAll('[data-en]')];
+els.forEach(e=>e.dataset.ar=e.textContent);
+function setLang(l){
+R.lang=l;R.dir=l==='ar'?'rtl':'ltr';
+els.forEach(e=>e.textContent=e.dataset[l]);
+document.getElementById('lang').textContent=l==='ar'?'English':'عربي';
+try{localStorage.setItem('lang',l)}catch(e){}
+}
+document.getElementById('lang').onclick=()=>setLang(R.lang==='ar'?'en':'ar');
+try{if(localStorage.getItem('lang')==='en')setLang('en')}catch(e){}
+document.getElementById('f').onsubmit=e=>{e.preventDefault();document.getElementById('ok').hidden=false};
+const nav=document.querySelector('nav'),mb=document.getElementById('menu');
+mb.onclick=()=>mb.setAttribute('aria-expanded',nav.classList.toggle('open'));
+nav.onclick=()=>{nav.classList.remove('open');mb.setAttribute('aria-expanded','false')};
+const sel=document.querySelector('select');
+document.querySelectorAll('[data-pick]').forEach(a=>a.onclick=()=>sel.selectedIndex=[...sel.options].findIndex(o=>o.dataset.en===a.dataset.pick));
+if('IntersectionObserver' in window){
+R.classList.add('js');
+const io=new IntersectionObserver(list=>list.forEach(x=>{
+if(!x.isIntersecting)return;
+const t=x.target;io.unobserve(t);
+if(t.dataset.n){const n=+t.dataset.n,s=performance.now();
+(function step(now){const p=Math.max(0,Math.min((now-s)/1500,1));t.textContent=Math.round(n*p)+(p===1?'+':'');if(p<1)requestAnimationFrame(step)})(s)}
+else t.classList.add('on');
+}),{threshold:.2});
+document.querySelectorAll('.r,[data-n]').forEach(e=>io.observe(e));
+}
+</script>
+</body>
+</html>
